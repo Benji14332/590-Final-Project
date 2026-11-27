@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 636b42df880ad4c0da49cf5fbac15eaf
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 403336
+  packageName: Japanese Local City Sample Building A
+  packageVersion: 1.3.0
+  assetPath: Assets/World3DWorks/SharedGeometry/S52/Mat_S52_OfficeUpholstery.mat
+  uploadId: 1054942

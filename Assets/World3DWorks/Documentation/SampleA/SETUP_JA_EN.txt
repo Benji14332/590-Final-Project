@@ -1,0 +1,48 @@
+World3DWorks 無料サンプル建物 A / Free Sample Building A
+
+【最初に】
+Unity Built-inとURPは別のプロジェクトで使用してください。Assets > Import Package > Custom Packageから対応するunitypackageを導入します。
+確認環境：Unity6000.3.27f2 / Linear / URP17.3.0、Blender5.2.2 LTS。macOSとWindowsで主要操作を確認。
+Built-inはURP不要。URPは先にURP17.3.0を導入し、対応パイプラインを設定してください。
+Assets/World3DWorks/Demos/SampleA/Review_BuiltIn.unity またはReview_URP.unityを開きPlay。
+PrefabはAssets/World3DWorks/BuiltIn/SampleA/またはURP/SampleA/。
+
+【設定】
+Blenderはタイムラインのフレーム、Unityはデモのボタンで選びます。
+1：昼・全灯・全開 / 2：昼・全灯・全閉
+3：夜・全灯・全開 / 4：夜・全灯・全閉
+5〜14：昼・全灯・全開で外壁10種類。ランダムの再抽選はありません。
+外壁：淡灰吹付、温灰コンクリート、象牙タイル、茶灰タイル、焦茶タイル、白灰セラミック、灰白ALC、薄銀パネル、濃灰パネル、砂灰石調パネル。
+UnityのExterior Finishコンポーネントからも選択できます。窓、看板、内装は外壁切替の対象外。
+UnityのR46 Building Controlsまたはデモ画面で、照明一括ON/OFF・全体倍率0〜4・個別倍率0〜4を操作します。
+個別は部屋・共用部・看板など照明グループ単位です。太陽光、環境光、追加ライトは対象外。
+窓ごとにOpen/Half/Closedを選択できます。窓サッシやガラス自体は開閉しません。
+Blenderでは「照明個別_」から個別照明を優先・個別_照明倍率を、各窓の操作用オブジェクトから窓状態を設定します。
+High/Mid/Lowは手動切替。自動距離LODではありません。
+Blenderの光量変更は元の数値を記録してから行ってください。
+
+【構成・用途】
+建物1棟。三角形数：High344,996 / Mid245,516（71.16％）/ Low169,692（49.19％）。日中・全開の表示メッシュで内装家具看板を含みます。
+Blender原本3点・静的FBX3点・Unity2方式の各1建物Prefab/3デモ。
+外観と窓越しの内装が対象です。室内歩行、ドア開閉、エレベーター運転は含みません。
+FBXは昼・全開時の静的交換モデルです。Unityの操作には同梱Prefabを使用してください。Blender/FBX編集はUnityモデルに自動反映されません。
+古い同名版とは別プロジェクトへの新規導入を推奨します。対象PCに合わせライト・影・詳細度を調整してください。
+HDRP、VRChat実機、Unreal Engine、モバイルは未検証です。独立したPBR画像マップは含みません。
+BOOTH配布版には04_Documentation/LICENSE_JA.mdが適用されます。日本語規約が正文です。
+Noto Sans CJKはSIL Open Font Licenseです。第三者告知を参照してください。
+
+ENGLISH
+Import the matching Built-in or URP unitypackage into a separate Unity project through Assets > Import Package > Custom Package. URP requires URP17.3.0 configured beforehand. Tested: Unity6000.3.27f2, Linear; Blender5.2.2 LTS, on macOS/Windows.
+Open Assets/World3DWorks/Demos/SampleA/Review_BuiltIn.unity or Review_URP.unity and press Play. Prefabs are under Assets/World3DWorks/BuiltIn/SampleA or URP/SampleA.
+Presets in the Blender timeline / Unity demo:
+1 Day, lights on, coverings open; 2 Day, lights on, coverings closed.
+3 Night, lights on, coverings open; 4 Night, lights on, coverings closed.
+5–14 Day, lights on, coverings open, selecting ten exterior color/material finishes. No random preset.
+Use Exterior Finish on the prefab to select an exterior finish. Windows, signs and interior materials are separate.
+Use R46 Building Controls or the demo for master/individual light ON/OFF and multipliers0–4. Individual channels represent room/shared-area/sign lighting groups. Sun/ambient/user-added lights are separate.
+Installed coverings support Open/Half/Closed per window. Glass panes and window sashes do not open.
+In Blender, use the individual light control objects (照明個別_) and individual window control objects; retain original values before editing. High/Mid/Low are manually selected, not automatic distance LOD.
+One building: High344,996 / Mid245,516 / Low169,692 triangles, measured daytime/open including furnishings and signs. Three Blender files, three static FBX files and two Unity packages, each with one building prefab and three demos.
+Exterior scenery with interiors visible through windows; no walkable interiors, animated doors or working elevators. FBX is a static daytime/open interchange model. Source edits do not automatically update Unity-native meshes.
+Use a fresh project when upgrading from older generations. Adjust lights/shadows/detail for the target PC. HDRP, VRChat runtime, Unreal Engine and mobile are untested. Standalone PBR image maps are not included.
+This BOOTH distribution is governed by LICENSE_JA.md; Japanese terms are authoritative. Noto Sans CJK is under the SIL Open Font License.

@@ -1,0 +1,52 @@
+{
+  "uniqueModels": [
+    "SampleA"
+  ],
+  "trianglesHighMidLow": {
+    "SampleA": [
+      344996,
+      245516,
+      169692
+    ]
+  },
+  "detailSwitching": "manual, not automatic distance LOD",
+  "textures": "no standalone PBR maps",
+  "materials": "pipeline-specific color/metallic/smoothness/transparency/emission",
+  "Unity": "6000.3.27f2",
+  "URP": "17.3.0",
+  "ColorSpace": "Linear",
+  "triangleCountState": "Day, coverings open",
+  "layout": "Ground-floor entrance elevator aligned with rear shaft; floors 2-5: three separate tenants with individual rear entrances off a shared cross corridor. Floor 2 central unit is vacant and unfurnished; floors 3-5 are furnished company offices.",
+  "controls": {
+    "windows": 34,
+    "lightAndSignChannels": 25,
+    "coveringStates": [
+      "Open",
+      "Half",
+      "Closed"
+    ],
+    "individualAndMaster": true
+  },
+  "detailRatiosHighMidLow": [
+    1,
+    0.71164883,
+    0.49186657
+  ],
+  "prefabs": {
+    "URP": 1,
+    "BuiltIn": 1,
+    "uniqueBuildingModels": 1,
+    "qualityLevelsPerPrefab": 3
+  },
+  "commonAmenities": {
+    "floors": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "vendingMachinesPerFloor": 4,
+    "restroomsPerFloor": 2,
+    "corridorWindowBlinds": false
+  }
+}

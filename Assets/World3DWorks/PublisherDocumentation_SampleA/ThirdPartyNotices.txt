@@ -1,0 +1,4 @@
+This package includes Noto Sans CJK font data in Blender sources and/or display meshes.
+Noto Sans CJK: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name Source.
+Licensed under the SIL Open Font License, Version 1.1. Full license: NotoSansCJK_OFL_LICENSE.txt.
+https://github.com/notofonts/noto-cjk
