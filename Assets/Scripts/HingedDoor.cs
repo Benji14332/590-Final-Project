@@ -1,0 +1,63 @@
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+
+[RequireComponent(typeof(XRSimpleInteractable))]
+public sealed class HingedDoor : MonoBehaviour
+{
+    [SerializeField] private float openAngle = 90f;
+    [SerializeField, Min(0.01f)] private float duration = 0.6f;
+
+    private XRSimpleInteractable interactable;
+    private Quaternion closedRotation;
+    private float progress;
+    private bool isOpen;
+
+    public float OpenAngle
+    {
+        get => openAngle;
+        set => openAngle = value;
+    }
+
+    private void Awake()
+    {
+        closedRotation = transform.localRotation;
+        interactable = GetComponent<XRSimpleInteractable>();
+    }
+
+    private void OnEnable()
+    {
+        if (interactable == null)
+            interactable = GetComponent<XRSimpleInteractable>();
+        interactable.selectEntered.AddListener(OnSelected);
+    }
+
+    private void OnDisable()
+    {
+        if (interactable != null)
+            interactable.selectEntered.RemoveListener(OnSelected);
+    }
+
+    private void OnSelected(SelectEnterEventArgs args) => Toggle();
+
+    public void Toggle() => isOpen = !isOpen;
+
+    public void Open() => isOpen = true;
+
+    public void Close() => isOpen = false;
+
+    private void Update()
+    {
+        float target;
+        if (isOpen)
+        {
+            target = 1f;
+        }
+        else
+        {
+            target = 0f;
+        }
+        progress = Mathf.MoveTowards(progress, target, Time.deltaTime / duration);
+        transform.localRotation = closedRotation * Quaternion.Euler(0f, openAngle * Mathf.SmoothStep(0f, 1f, progress), 0f);
+    }
+}
