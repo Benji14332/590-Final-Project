@@ -8,9 +8,15 @@ public sealed class GameManager : MonoBehaviour
     [SerializeField] private XRSimpleInteractable startButton;
     [SerializeField] private float startingPointHeight = 0.703f;
 
+    // raised with the floor number when the player starts a floor, floor scripts listen to this
+    public static event System.Action<int> FloorStarted;
+
     private TeleportationProvider teleportationProvider;
     private int currentFloor = 5;
     private bool isStarted;
+
+    public int CurrentFloor => currentFloor;
+    public bool IsStarted => isStarted;
 
     private void Awake()
     {
@@ -39,6 +45,7 @@ public sealed class GameManager : MonoBehaviour
 
         isStarted = true;
         Debug.Log("game started");
+        FloorStarted?.Invoke(currentFloor);
     }
 
     public void TryAdvance(int floor, Transform nextStartingPoint)
@@ -55,6 +62,9 @@ public sealed class GameManager : MonoBehaviour
         };
 
         if (teleportationProvider.QueueTeleportRequest(request))
+        {
             currentFloor = floor - 1;
+            FloorStarted?.Invoke(currentFloor);
+        }
     }
 }
