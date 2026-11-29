@@ -19,6 +19,9 @@ public sealed class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text statsText;
     [SerializeField] private InputActionAsset xrInputActions;
 
+    // raised with the floor number when the player starts a floor, floor scripts listen to this
+    public static event System.Action<int> FloorStarted;
+
     private TeleportationProvider teleportationProvider;
     private InputAction toggleStatsAction;
     private int currentFloor = 5;
@@ -29,6 +32,9 @@ public sealed class GameManager : MonoBehaviour
     private int displayedSeconds = -1;
     private double startTime;
     private double hideAnnouncementAt;
+
+    public int CurrentFloor => currentFloor;
+    public bool IsStarted => isStarted;
 
     private void Awake()
     {
@@ -88,6 +94,8 @@ public sealed class GameManager : MonoBehaviour
 
         if (toggleStatsAction != null)
             Debug.Log($"[HUD] Toggle Stats enabled={toggleStatsAction.enabled}, controls={toggleStatsAction.controls.Count}", this);
+
+        FloorStarted?.Invoke(currentFloor);
     }
 
     private void ShowAnnouncement(double duration)
@@ -183,6 +191,7 @@ public sealed class GameManager : MonoBehaviour
         }
 
         ShowAnnouncement(FloorAnnouncementDuration);
+        FloorStarted?.Invoke(arrivedFloor);
     }
 
     private void Update()
