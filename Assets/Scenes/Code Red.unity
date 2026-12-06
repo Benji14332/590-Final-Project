@@ -766,7 +766,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97872f416b7674c8eb681a8d48ee3f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorTemperature
-  temperature: 20
+  temperature: 30
 --- !u!1 &99827817
 GameObject:
   m_ObjectHideFlags: 0
@@ -6748,7 +6748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97872f416b7674c8eb681a8d48ee3f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorTemperature
-  temperature: 5
+  temperature: 30
 --- !u!114 &245621781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14504,8 +14504,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.5, y: 1.5, z: 1.5}
+  m_Center: {x: -5.75, y: -0.5, z: 0.75}
 --- !u!1 &506819316
 GameObject:
   m_ObjectHideFlags: 0
@@ -21528,7 +21528,7 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 51
-  minTemperature: 20
+  minTemperature: 0
   maxTemperature: 100
 --- !u!114 &789174303
 MonoBehaviour:
@@ -31133,7 +31133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97872f416b7674c8eb681a8d48ee3f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorTemperature
-  temperature: 60
+  temperature: 90
 --- !u!1 &1259377509
 GameObject:
   m_ObjectHideFlags: 0
