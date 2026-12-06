@@ -1,0 +1,204 @@
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+
+[DisallowMultipleComponent]
+public sealed class EmergencyTelephone : MonoBehaviour
+{
+    [SerializeField] AudioClip responder;
+    const string Keys = "123456789*0#";
+    Transform receiver, cradle, cord, panel, speaker;
+    Vector3 dockPosition;
+    Quaternion dockRotation;
+    XRGrabInteractable grab;
+    AudioSource voice, tones;
+    AudioClip[] keyTones = new AudioClip[12];
+    XRPokeInteractor[] hands;
+    int[] lastKeys;
+    int matched, lastDigit = -1;
+    float lastPress, refreshHands;
+    bool dialed, answered, returnToDock;
+
+    Transform Part(string partName)
+    {
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+            if (child.name == partName) return child;
+        return null;
+    }
+
+    void Start()
+    {
+        receiver = Part("Receiver");
+        Transform keypad = Part("Key Pad");
+        if (!receiver || !keypad || !keypad.TryGetComponent<MeshFilter>(out var mesh))
+        {
+            Debug.LogError("Emergency Telephone needs the phone prefab with Receiver and Key Pad children.", this);
+            enabled = false;
+            return;
+        }
+        cord = Part("Cord");
+        cradle = receiver.parent;
+        dockPosition = receiver.localPosition;
+        dockRotation = receiver.localRotation;
+        var collider = receiver.GetComponent<MeshCollider>();
+        collider.convex = true;
+        collider.enabled = true;
+        var body = receiver.gameObject.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        grab = receiver.gameObject.AddComponent<XRGrabInteractable>();
+        grab.useDynamicAttach = true;
+        grab.throwOnDetach = false;
+        grab.retainTransformParent = true;
+        grab.movementType = XRBaseInteractable.MovementType.Kinematic;
+        grab.selectEntered.AddListener(_ => { returnToDock = false; if (cord) cord.gameObject.SetActive(false); });
+        grab.selectExited.AddListener(_ => { returnToDock = true; EndCall(); });
+
+        var bounds = receiver.GetComponent<MeshFilter>().sharedMesh.bounds;
+        speaker = new GameObject("Earpiece").transform;
+        speaker.SetParent(receiver, false);
+        speaker.localPosition = bounds.center + Vector3.forward * bounds.extents.z * .8f;
+        voice = MakeAudio(speaker);
+        voice.clip = responder ? responder : Resources.Load<AudioClip>("Booth911/Dispatcher");
+        tones = MakeAudio(keypad);
+        for (int i = 0; i < Keys.Length; i++) keyTones[i] = MakeTone(i);
+        BuildPanel(keypad, mesh.sharedMesh.bounds);
+        FindHands();
+    }
+
+    static AudioSource MakeAudio(Transform parent)
+    {
+        var source = parent.gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 1;
+        source.minDistance = .16f;
+        source.maxDistance = 3;
+        source.dopplerLevel = 0;
+        return source;
+    }
+
+    void BuildPanel(Transform keypad, Bounds bounds)
+    {
+        var plate = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        plate.name = "Dial pad";
+        var plateCollider = plate.GetComponent<Collider>();
+        plateCollider.enabled = false;
+        Destroy(plateCollider);
+        panel = plate.transform;
+        panel.SetParent(keypad, false);
+        panel.localPosition = new Vector3(bounds.center.x, bounds.max.y + bounds.size.x * .012f, bounds.center.z);
+        panel.localRotation = Quaternion.Euler(90, 0, 0);
+        panel.localScale = new Vector3(bounds.size.x, bounds.size.z, bounds.size.x);
+        plate.GetComponent<Renderer>().sharedMaterial = Resources.Load<Material>("Booth911/Keypad");
+        for (int i = 0; i < Keys.Length; i++)
+        {
+            int key = i;
+            var button = new GameObject("Key " + Keys[i]);
+            button.transform.SetParent(panel, false);
+            button.transform.localPosition = new Vector3((i % 3 - 1) / 3f, (1.5f - i / 3) / 4f, -.012f);
+            button.AddComponent<BoxCollider>().size = new Vector3(.30f, .22f, .025f);
+            var interactable = button.AddComponent<XRSimpleInteractable>();
+            interactable.selectEntered.AddListener(args => {
+                if (!(args.interactorObject is XRPokeInteractor)) Press(key);
+            });
+        }
+    }
+
+    static AudioClip MakeTone(int key)
+    {
+        int[] low = {697, 770, 852, 941};
+        int[] high = {1209, 1336, 1477};
+        var samples = new float[2205];
+        for (int i = 0; i < samples.Length; i++)
+        {
+            float t = i * (2 * Mathf.PI / 22050);
+            float envelope = Mathf.Clamp01(Mathf.Min(i, samples.Length - 1 - i) / 90f);
+            samples[i] = .17f * envelope * (Mathf.Sin(t * low[key / 3]) + Mathf.Sin(t * high[key % 3]));
+        }
+        var clip = AudioClip.Create("Dial " + Keys[key], samples.Length, 1, 22050, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    void FindHands()
+    {
+        var found = FindObjectsByType<XRPokeInteractor>(FindObjectsInactive.Include);
+        if (hands == null || hands.Length != found.Length || !System.Linq.Enumerable.SequenceEqual(hands, found))
+        {
+            hands = found;
+            lastKeys = new int[hands.Length];
+            System.Array.Fill(lastKeys, -1);
+        }
+        refreshHands = Time.unscaledTime + 2;
+    }
+
+    void Update()
+    {
+        if (Time.unscaledTime >= refreshHands) FindHands();
+        for (int i = 0; i < hands.Length; i++)
+        {
+            int key = -1;
+            if (hands[i] && hands[i].isActiveAndEnabled)
+            {
+                var p = panel.InverseTransformPoint(hands[i].GetAttachTransform(null).position);
+                if (p.z >= -.04f && p.z <= .11f && Mathf.Abs(p.x) < .5f && Mathf.Abs(p.y) < .5f)
+                {
+                    float x = (p.x + .5f) * 3, y = (.5f - p.y) * 4;
+                    if (Mathf.Abs(x % 1 - .5f) < .45f && Mathf.Abs(y % 1 - .5f) < .44f)
+                        key = (int)y * 3 + (int)x;
+                }
+            }
+            if (key >= 0 && key != lastKeys[i]) Press(key);
+            lastKeys[i] = key;
+        }
+
+        if (!dialed || !grab.isSelected || !Camera.main) return;
+        Transform head = Camera.main.transform;
+        Vector3 offset = head.right * .09f;
+        Vector3 middle = head.position - head.forward * .055f;
+        float distance = Mathf.Min(Vector3.Distance(speaker.position, middle - offset),
+                                   Vector3.Distance(speaker.position, middle + offset));
+        voice.volume = 1 - Mathf.InverseLerp(.15f, .32f, distance);
+        if (!answered && distance <= .20f)
+        {
+            answered = true;
+            voice.Play();
+        }
+    }
+
+    void Press(int key)
+    {
+        if (dialed || (key == lastDigit && Time.unscaledTime - lastPress < .09f)) return;
+        lastDigit = key;
+        lastPress = Time.unscaledTime;
+        tones.PlayOneShot(keyTones[key]);
+        char digit = Keys[key];
+        if (digit == '9') matched = 1;
+        else if (matched > 0 && digit == '1') matched++;
+        else matched = 0;
+        dialed = matched == 3;
+    }
+
+    void LateUpdate()
+    {
+        if (!returnToDock || grab.isSelected) return;
+        returnToDock = false;
+        receiver.SetParent(cradle, true);
+        receiver.SetLocalPositionAndRotation(dockPosition, dockRotation);
+        if (cord) cord.gameObject.SetActive(true);
+    }
+
+    void EndCall()
+    {
+        voice.Stop();
+        dialed = answered = false;
+        matched = 0;
+        lastDigit = -1;
+    }
+
+    void OnDestroy()
+    {
+        foreach (var tone in keyTones) if (tone) Destroy(tone);
+    }
+}
+
