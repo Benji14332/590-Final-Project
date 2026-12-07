@@ -44,6 +44,19 @@ public sealed class GameManager : MonoBehaviour
     public bool IsStarted => isStarted;
     public bool IsFailing => isFailing;
 
+    public bool HasWon { get; private set; }
+    public bool CanReportFire => isStarted && currentFloor == 1 && !HasWon && !isFailing && !pendingFloor.HasValue;
+
+    public bool CompleteFireReport()
+    {
+        if (!CanReportFire)
+            return false;
+
+        HasWon = true;
+        Debug.Log("Game complete: fire and building address reported.");
+        return true;
+    }
+
     private void Awake()
     {
         teleportationProvider = FindAnyObjectByType<TeleportationProvider>();
@@ -162,7 +175,7 @@ public sealed class GameManager : MonoBehaviour
 
     public void TryAdvance(int floor, Transform nextStartingPoint)
     {
-        if (!isStarted || isFailing || currentFloor != floor || pendingFloor.HasValue ||
+        if (HasWon || floor <= 1 || !isStarted || isFailing || currentFloor != floor || pendingFloor.HasValue ||
             teleportationProvider == null || nextStartingPoint == null)
             return;
 
@@ -205,7 +218,7 @@ public sealed class GameManager : MonoBehaviour
     // fade out, show why, put the player back at the start of the same floor and start it again
     public void FailFloor(int floor, string message)
     {
-        if (!isStarted || isFailing || currentFloor != floor || pendingFloor.HasValue)
+        if (HasWon || !isStarted || isFailing || currentFloor != floor || pendingFloor.HasValue)
             return;
 
         StartCoroutine(FailRoutine(floor, message));
