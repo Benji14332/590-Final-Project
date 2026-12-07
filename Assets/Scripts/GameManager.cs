@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -19,16 +20,29 @@ public sealed class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text statsText;
     [SerializeField] private InputActionAsset xrInputActions;
 
+    // raised with the floor number when the player starts a floor, floor scripts listen to this
+    public static event System.Action<int> FloorStarted;
+
+    // raised with the floor number and the reason when the player fails a floor
+    public static event System.Action<int, string> FloorFailed;
+
+    [SerializeField] private float failMessageSeconds = 3.5f;
+
     private TeleportationProvider teleportationProvider;
     private InputAction toggleStatsAction;
     private int currentFloor = 5;
     private int? pendingFloor;
     private bool isStarted;
+    private bool isFailing;
     private bool showStats;
     private int totalScore;
     private int displayedSeconds = -1;
     private double startTime;
     private double hideAnnouncementAt;
+
+    public int CurrentFloor => currentFloor;
+    public bool IsStarted => isStarted;
+    public bool IsFailing => isFailing;
 
     private void Awake()
     {
@@ -88,6 +102,8 @@ public sealed class GameManager : MonoBehaviour
 
         if (toggleStatsAction != null)
             Debug.Log($"[HUD] Toggle Stats enabled={toggleStatsAction.enabled}, controls={toggleStatsAction.controls.Count}", this);
+
+        FloorStarted?.Invoke(currentFloor);
     }
 
     private void ShowAnnouncement(double duration)
@@ -146,7 +162,7 @@ public sealed class GameManager : MonoBehaviour
 
     public void TryAdvance(int floor, Transform nextStartingPoint)
     {
-        if (!isStarted || currentFloor != floor || pendingFloor.HasValue ||
+        if (!isStarted || isFailing || currentFloor != floor || pendingFloor.HasValue ||
             teleportationProvider == null || nextStartingPoint == null)
             return;
 
@@ -183,6 +199,53 @@ public sealed class GameManager : MonoBehaviour
         }
 
         ShowAnnouncement(FloorAnnouncementDuration);
+        FloorStarted?.Invoke(arrivedFloor);
+    }
+
+    // fade out, show why, put the player back at the start of the same floor and start it again
+    public void FailFloor(int floor, string message)
+    {
+        if (!isStarted || isFailing || currentFloor != floor || pendingFloor.HasValue)
+            return;
+
+        StartCoroutine(FailRoutine(floor, message));
+    }
+
+    private IEnumerator FailRoutine(int floor, string message)
+    {
+        isFailing = true;
+        Debug.Log($"floor {floor} failed: {message}");
+        FloorFailed?.Invoke(floor, message);
+
+        var fade = ScreenOverlay.Get("fail fade", 20);
+        if (fade != null)
+            fade.FadeTo(Color.black, 0.6f);
+        yield return new WaitForSeconds(0.7f);
+
+        var start = GameObject.Find($"Floor {floor} - Starting Point");
+        if (start != null && teleportationProvider != null)
+        {
+            teleportationProvider.QueueTeleportRequest(new TeleportRequest
+            {
+                destinationPosition = start.transform.position - Vector3.up * startingPointHeight,
+                destinationRotation = start.transform.rotation,
+                matchOrientation = MatchOrientation.None,
+                requestTime = Time.time
+            });
+        }
+
+        if (fade != null)
+            fade.ShowMessage(message + "\n\nTry this floor again.");
+        yield return new WaitForSeconds(failMessageSeconds);
+
+        if (fade != null)
+        {
+            fade.ShowMessage(null);
+            fade.FadeTo(Color.clear, 0.6f);
+        }
+
+        isFailing = false;
+        FloorStarted?.Invoke(floor);
     }
 
     private void Update()
