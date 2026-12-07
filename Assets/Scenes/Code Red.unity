@@ -66757,6 +66757,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 2145000003}
+  firstOpenScore: -50
 --- !u!114 &1253919175
 MonoBehaviour:
   m_ObjectHideFlags: 0

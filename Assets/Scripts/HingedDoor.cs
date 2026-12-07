@@ -9,12 +9,16 @@ public sealed class HingedDoor : MonoBehaviour
     [SerializeField, Min(0.01f)] private float duration = 0.6f;
 
     [SerializeField] private bool startsLocked;
+    [SerializeField] private GameManager scoreManager;
+    [SerializeField] private int firstOpenScore;
+
     private bool isLocked;
 
     private XRSimpleInteractable interactable;
     private Quaternion closedRotation;
     private float progress;
     private bool isOpen;
+    private bool hasAppliedFirstOpenScore;
 
     public float OpenAngle
     {
@@ -56,9 +60,13 @@ public sealed class HingedDoor : MonoBehaviour
 
     public void Open()
     {
-        if (!isLocked){
+        if (isLocked || isOpen)
+            return;
+
         isOpen = true;
-        }
+
+        if (!hasAppliedFirstOpenScore && scoreManager != null)
+            hasAppliedFirstOpenScore = scoreManager.TryAddScore(firstOpenScore);
     }
     public void Unlock() => isLocked = false;
 
