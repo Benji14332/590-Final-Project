@@ -11,6 +11,8 @@ public class ExtinguishableFire : MonoBehaviour
     private float[] originalEmissionRates;
     private float remaining = 1f;
 
+    public bool IsExtinguished => remaining <= 0f;
+
     private void Awake()
     {
         flames = GetComponentsInChildren<ParticleSystem>();
@@ -24,7 +26,7 @@ public class ExtinguishableFire : MonoBehaviour
 
     public void ApplySpray(float seconds)
     {
-        if (remaining <= 0f)
+        if (IsExtinguished)
             return;
 
         remaining = Mathf.MoveTowards(remaining, 0f, seconds / secondsToExtinguish);
@@ -34,11 +36,11 @@ public class ExtinguishableFire : MonoBehaviour
             var emission = flames[i].emission;
             emission.rateOverTimeMultiplier = originalEmissionRates[i] * remaining;
 
-            if (remaining == 0f)
+            if (IsExtinguished)
                 flames[i].Stop(false, ParticleSystemStopBehavior.StopEmitting);
         }
 
-        if (remaining > 0f)
+        if (!IsExtinguished)
             return;
 
         GetComponent<BoxCollider>().enabled = false;
