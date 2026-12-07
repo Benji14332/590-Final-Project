@@ -1,19 +1,27 @@
 using UnityEngine;
 
-// floor 3: the fire at the west end crackles, the view turns orange near it, and standing right at it fails the floor
 public sealed class FireHeat : MonoBehaviour
 {
+    [System.Serializable]
+    private sealed class FireSource
+    {
+        public Transform anchor;
+        public ExtinguishableFire extinguishableFire;
+
+        [System.NonSerialized] public AudioSource crackle;
+        [System.NonSerialized] public float burning;
+    }
+
     [SerializeField] private int floor = 3;
     [SerializeField] private float warnDistance = 2.2f;
     [SerializeField] private float burnDistance = 1.3f;
     [SerializeField] private float secondsToFail = 1.2f;
+    [SerializeField] private FireSource[] sources;
+    [SerializeField, TextArea] private string failureMessage = "You got too close to the fire.\nThat way is not a way out.";
 
     private GameManager gameManager;
     private Camera head;
-    private Transform fire;
-    private AudioSource crackle;
     private ScreenOverlay overlay;
-    private float burning;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
@@ -25,24 +33,38 @@ public sealed class FireHeat : MonoBehaviour
 
     private void Start()
     {
-        fire = transform.Find("Fire West End/Fire Audio Anchor");
-        if (fire == null)
+        if (sources == null || sources.Length == 0)
         {
-            enabled = false;
-            return;
+            var anchor = transform.Find("Fire West End/Fire Audio Anchor");
+            if (anchor == null)
+            {
+                enabled = false;
+                return;
+            }
+
+            sources = new[] { new FireSource { anchor = anchor } };
         }
 
-        crackle = fire.gameObject.AddComponent<AudioSource>();
-        crackle.clip = Resources.Load<AudioClip>("Audio/Fire/fire");
-        crackle.loop = true;
-        crackle.playOnAwake = false;
-        crackle.spatialBlend = 1f;
-        crackle.rolloffMode = AudioRolloffMode.Linear;
-        crackle.minDistance = 1f;
-        crackle.maxDistance = 14f;
+        var clip = Resources.Load<AudioClip>("Audio/Fire/fire");
+        foreach (var source in sources)
+        {
+            if (source.anchor == null)
+                continue;
+
+            var crackle = source.anchor.gameObject.AddComponent<AudioSource>();
+            crackle.clip = clip;
+            crackle.loop = true;
+            crackle.playOnAwake = false;
+            crackle.spatialBlend = 1f;
+            crackle.rolloffMode = AudioRolloffMode.Linear;
+            crackle.minDistance = 1f;
+            crackle.maxDistance = 14f;
+            source.crackle = crackle;
+        }
     }
 
-    private void Update()
+    // Evaluate heat after ExtinguisherSpray.Update has applied this frame's spray.
+    private void LateUpdate()
     {
         if (gameManager == null)
             gameManager = FindAnyObjectByType<GameManager>();
@@ -52,31 +74,64 @@ public sealed class FireHeat : MonoBehaviour
             return;
 
         bool onFloor = gameManager.IsStarted && gameManager.CurrentFloor == floor;
-        if (crackle.clip != null && onFloor != crackle.isPlaying)
-        {
-            if (onFloor) crackle.Play();
-            else crackle.Stop();
-        }
-
-        // distance along the floor, height does not matter for heat here
-        Vector3 d = head.transform.position - fire.position;
-        d.y = 0f;
-        float distance = d.magnitude;
         bool active = onFloor && !gameManager.IsFailing;
+        float heat = 0f;
+        bool failed = false;
 
-        if (overlay == null)
-            overlay = ScreenOverlay.Get("heat", 6);
-        if (overlay != null)
+        foreach (var source in sources)
         {
-            float heat = active ? Mathf.InverseLerp(warnDistance, burnDistance, distance) : 0f;
-            overlay.Set(new Color(1f, 0.35f, 0.05f, heat * 0.45f));
+            var crackle = source.crackle;
+            if (crackle == null)
+                continue;
+
+            bool lit = source.extinguishableFire == null || !source.extinguishableFire.IsExtinguished;
+            bool playCrackle = onFloor && lit;
+            if (crackle.clip != null && playCrackle != crackle.isPlaying)
+            {
+                if (playCrackle) crackle.Play();
+                else crackle.Stop();
+            }
+
+            if (!active || !lit)
+            {
+                source.burning = 0f;
+                continue;
+            }
+
+            Vector3 offset = head.transform.position - source.anchor.position;
+            offset.y = 0f;
+            float distance = offset.magnitude;
+            heat = Mathf.Max(heat, Mathf.InverseLerp(warnDistance, burnDistance, distance));
+
+            source.burning = distance < burnDistance ? source.burning + Time.deltaTime : 0f;
+            if (source.burning >= secondsToFail)
+            {
+                source.burning = 0f;
+                failed = true;
+            }
         }
 
-        burning = active && distance < burnDistance ? burning + Time.deltaTime : 0f;
-        if (burning < secondsToFail)
+        if (overlay == null && heat > 0f)
+            overlay = ScreenOverlay.Get($"heat - Floor {floor}", 6);
+        if (overlay != null)
+            overlay.Set(new Color(1f, 0.35f, 0.05f, heat * 0.45f));
+
+        if (failed)
+            gameManager.FailFloor(floor, failureMessage);
+    }
+
+    private void OnDisable()
+    {
+        if (overlay != null)
+            overlay.Set(Color.clear);
+        if (sources == null)
             return;
 
-        burning = 0f;
-        gameManager.FailFloor(floor, "You got too close to the fire.\nThat way is not a way out.");
+        foreach (var source in sources)
+        {
+            if (source.crackle != null)
+                source.crackle.Stop();
+            source.burning = 0f;
+        }
     }
 }

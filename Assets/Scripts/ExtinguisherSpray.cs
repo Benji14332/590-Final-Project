@@ -4,7 +4,7 @@ public class ExtinguisherSpray : MonoBehaviour
 {
     [SerializeField] private ParticleSystem spray;
     [SerializeField] private Transform sprayAim;
-    [SerializeField] private float range = 1.6f;
+    [SerializeField] private float range = 2f;
     [SerializeField] private LayerMask sprayHitLayers;
 
     private bool spraying;

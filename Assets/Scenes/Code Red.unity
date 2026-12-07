@@ -35670,7 +35670,7 @@ Transform:
   m_GameObject: {fileID: 577831597}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.837, y: -0.581, z: -3.312}
+  m_LocalPosition: {x: 10.837, y: -0.324, z: -3.312}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41200,6 +41200,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Origin (XR Rig)
       objectReference: {fileID: 0}
+    - target: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.866
@@ -43530,7 +43534,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 807342366}
   m_LocalRotation: {x: -0, y: -0.98824924, z: -0, w: -0.15285122}
-  m_LocalPosition: {x: 0, y: 0, z: -1.3}
+  m_LocalPosition: {x: 0, y: 0, z: -0.534}
   m_LocalScale: {x: 0.40529013, y: 0.40529013, z: 0.40529013}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43538,7 +43542,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -197.584, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.258, y: -0.15470015}
+  m_AnchoredPosition: {x: 0.321, y: -0.15470015}
   m_SizeDelta: {x: 1, y: 0.55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &807342368
@@ -57730,7 +57734,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExtinguisherSpray
   spray: {fileID: 1644664178}
   sprayAim: {fileID: 1553988121}
-  range: 1.6
+  range: 2
   sprayHitLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -68742,7 +68746,7 @@ Transform:
   m_GameObject: {fileID: 1198462410}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.253, y: -0.35, z: -1.29}
+  m_LocalPosition: {x: 0.355, y: -0.35, z: -0.61}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81128,6 +81132,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1906491200}
+  - component: {fileID: 2145000023}
   m_Layer: 0
   m_Name: Floor 4 - Ayush
   m_TagString: Untagged
@@ -81161,6 +81166,30 @@ Transform:
   - {fileID: 1651990382}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2145000023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906491199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e41872580dceb43a09c3dc72fea41e8c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FireHeat
+  floor: 4
+  warnDistance: 2.2
+  burnDistance: 1.3
+  secondsToFail: 1.2
+  sources:
+  - anchor: {fileID: 989952026}
+    extinguishableFire: {fileID: 483055904}
+  - anchor: {fileID: 1424625859}
+    extinguishableFire: {fileID: 577831599}
+  - anchor: {fileID: 1269488929}
+    extinguishableFire: {fileID: 2045835002}
+  failureMessage: "You got too close to the fire."
 --- !u!1 &1913916498
 GameObject:
   m_ObjectHideFlags: 0
@@ -82036,7 +82065,7 @@ Transform:
   m_GameObject: {fileID: 1971167334}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.352, y: 0.031, z: -0.527}
+  m_LocalPosition: {x: 5.182, y: 0.031, z: -1.255}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -82641,7 +82670,7 @@ Transform:
   m_GameObject: {fileID: 2045835000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.633, y: -0.581, z: -3.042}
+  m_LocalPosition: {x: 10.633, y: -0.259, z: -3.042}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
