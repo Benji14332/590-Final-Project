@@ -23347,7 +23347,7 @@ Transform:
   m_GameObject: {fileID: 322085418}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 10.543, z: 0.212}
+  m_LocalPosition: {x: 4.893, y: 10.543, z: 1.767}
   m_LocalScale: {x: 0.8, y: 0.6, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40872,7 +40872,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c859f81ec63562648b5bd5b263fbce9a, type: 2}
+  - {fileID: 2100000, guid: be20eea6660c3a245a86939791802213, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -80631,7 +80631,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   startButton: {fileID: 812608067}
   startingPointHeight: 0.703
-  startMessage: {fileID: 1056433810}
+  announcementText: {fileID: 1056433810}
   statsText: {fileID: 1406148214}
   xrInputActions: {fileID: -944628639613478452, guid: c348712bda248c246b8c49b3db54643f, type: 3}
 --- !u!135 &2145000010

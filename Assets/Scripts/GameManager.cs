@@ -9,7 +9,8 @@ using TMPro;
 
 public sealed class GameManager : MonoBehaviour
 {
-    private const double AnnouncementDuration = 2d;
+    private const double StartAnnouncementDuration = 2d;
+    private const double FloorAnnouncementDuration = 3.5d;
 
     [SerializeField] private XRSimpleInteractable startButton;
     [SerializeField] private float startingPointHeight = 0.703f;
@@ -82,16 +83,16 @@ public sealed class GameManager : MonoBehaviour
         isStarted = true;
         totalScore = 0;
         startTime = Time.timeAsDouble;
-        ShowAnnouncement();
+        ShowAnnouncement(StartAnnouncementDuration);
         Debug.Log("game started");
 
         if (toggleStatsAction != null)
             Debug.Log($"[HUD] Toggle Stats enabled={toggleStatsAction.enabled}, controls={toggleStatsAction.controls.Count}", this);
     }
 
-    private void ShowAnnouncement()
+    private void ShowAnnouncement(double duration)
     {
-        hideAnnouncementAt = Time.unscaledTimeAsDouble + AnnouncementDuration;
+        hideAnnouncementAt = Time.unscaledTimeAsDouble + duration;
         UpdateHud();
     }
 
@@ -181,7 +182,7 @@ public sealed class GameManager : MonoBehaviour
             announcementText.text = $"<size=42>You are now at\nthe {floorName}</size>";
         }
 
-        ShowAnnouncement();
+        ShowAnnouncement(FloorAnnouncementDuration);
     }
 
     private void Update()
