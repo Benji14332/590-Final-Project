@@ -21,8 +21,9 @@ public sealed class EmergencyTelephone : MonoBehaviour
     [SerializeField, Min(0)] int wrongNumberPenalty = 50;
     [SerializeField, Min(0)] int wrongAddressPenalty = 50;
     float lastPress, refreshHands;
-    [SerializeField] string buildingAddress = "125 Oak Street";
-    [SerializeField] string otherAddress = "152 Oak Street";
+    [SerializeField] string buildingAddress = "483 Sitterson Hall";
+    [SerializeField] string otherAddress = "438 Sitterson Hall";
+    [SerializeField] string secondOtherAddress = "384 Sitterson Hall";
     GameManager game;
     TextMeshPro display;
     bool returnToDock, paused;
@@ -117,8 +118,9 @@ public sealed class EmergencyTelephone : MonoBehaviour
         string message = "<color=#9CD9FF>" + prompt + "</color>\nPress 1, 2 or 3 on the phone.\n";
         for (int digit = 1; digit <= 3; digit++)
         {
-            string report = digit == correctKey ? "Fire at " + buildingAddress :
-                digit == wrongAddressKey ? "Fire at " + otherAddress : "Power outage at " + buildingAddress;
+            string address = digit == correctKey ? buildingAddress :
+                digit == wrongAddressKey ? otherAddress : secondOtherAddress;
+            string report = "Fire at " + address;
             message += "\n<b>" + digit + "</b>   " + report;
         }
         display.text = message;
@@ -130,12 +132,11 @@ public sealed class EmergencyTelephone : MonoBehaviour
         if (choice != correctKey)
         {
             if (choice < 1 || choice > 3) ShowChoices("Choose one of the three reports.");
-            else if (choice == wrongAddressKey)
+            else
             {
                 string deduction = ApplyPenalty(wrongAddressPenalty);
                 ShowChoices($"Check the address: {buildingAddress}{deduction}");
             }
-            else ShowChoices("Report what happened in the building.");
             return;
         }
         if (game && !game.CompleteFireReport()) return;

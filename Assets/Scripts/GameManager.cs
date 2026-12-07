@@ -38,6 +38,7 @@ public sealed class GameManager : MonoBehaviour
     private int totalScore;
     private int displayedSeconds = -1;
     private double startTime;
+    private double? completionTime;
     private double hideAnnouncementAt;
 
     public int CurrentFloor => currentFloor;
@@ -52,7 +53,9 @@ public sealed class GameManager : MonoBehaviour
         if (!CanReportFire)
             return false;
 
+        completionTime = Time.timeAsDouble;
         HasWon = true;
+        UpdateHud();
         Debug.Log("Game complete: fire and building address reported.");
         return true;
     }
@@ -110,6 +113,7 @@ public sealed class GameManager : MonoBehaviour
         isStarted = true;
         totalScore = 0;
         startTime = Time.timeAsDouble;
+        completionTime = null;
         ShowAnnouncement(StartAnnouncementDuration);
         Debug.Log("game started");
 
@@ -150,7 +154,7 @@ public sealed class GameManager : MonoBehaviour
         }
     }
 
-    private int GetElapsedSeconds() => isStarted ? (int)(Time.timeAsDouble - startTime) : 0;
+    private int GetElapsedSeconds() => isStarted ? (int)((completionTime ?? Time.timeAsDouble) - startTime) : 0;
 
     private void UpdateStatsDisplay(int elapsedSeconds)
     {
