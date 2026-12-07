@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -17,7 +18,14 @@ public sealed class EmergencyTelephone : MonoBehaviour
     int[] lastKeys;
     int matched, lastDigit = -1;
     float lastPress, refreshHands;
-    bool dialed, answered, returnToDock;
+    [SerializeField] string buildingAddress = "125 Oak Street";
+    [SerializeField] string otherAddress = "152 Oak Street";
+    GameManager game;
+    TextMeshPro display;
+    bool returnToDock, paused;
+    int correctKey, wrongAddressKey;
+    enum Stage { Dialing, WaitingForEar, Listening, Reporting, Complete }
+    Stage stage;
 
     Transform Part(string partName)
     {
@@ -28,6 +36,7 @@ public sealed class EmergencyTelephone : MonoBehaviour
 
     void Start()
     {
+        game = FindAnyObjectByType<GameManager>();
         receiver = Part("Receiver");
         Transform keypad = Part("Key Pad");
         if (!receiver || !keypad || !keypad.TryGetComponent<MeshFilter>(out var mesh))
@@ -63,7 +72,69 @@ public sealed class EmergencyTelephone : MonoBehaviour
         tones = MakeAudio(keypad);
         for (int i = 0; i < Keys.Length; i++) keyTones[i] = MakeTone(i);
         BuildPanel(keypad, mesh.sharedMesh.bounds);
+        BuildDisplay(keypad);
         FindHands();
+    }
+
+    void BuildDisplay(Transform keypad)
+    {
+        var sign = new GameObject("Emergency report").transform;
+        sign.SetParent(keypad, false);
+        sign.SetPositionAndRotation(panel.position + panel.up * .232f - panel.forward * .076f, panel.rotation);
+        sign.localScale = Vector3.one * (.004f / Mathf.Abs(keypad.lossyScale.x));
+        var back = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        back.name = "Display backing";
+        back.GetComponent<Collider>().enabled = false;
+        back.transform.SetParent(sign, false);
+        back.transform.localScale = new Vector3(94, 49, 1);
+        back.transform.localPosition = Vector3.forward;
+        var surface = back.GetComponent<Renderer>();
+        surface.sharedMaterial = panel.GetComponent<Renderer>().sharedMaterial;
+        var properties = new MaterialPropertyBlock();
+        properties.SetTexture("_BaseMap", Texture2D.whiteTexture);
+        properties.SetColor("_BaseColor", new Color(.025f, .045f, .06f));
+        surface.SetPropertyBlock(properties);
+        display = new GameObject("Report options").AddComponent<TextMeshPro>();
+        display.transform.SetParent(sign, false);
+        display.rectTransform.sizeDelta = new Vector2(88, 45);
+        display.alignment = TextAlignmentOptions.Center;
+        display.enableAutoSizing = true;
+        display.fontSizeMin = 10;
+        display.fontSizeMax = 40;
+        ShowAddress();
+    }
+
+    void ShowAddress()
+    {
+        display.text = "<color=#9CD9FF>BUILDING ADDRESS</color>\n<b>" + buildingAddress + "</b>";
+    }
+
+    void ShowChoices(string prompt)
+    {
+        string message = "<color=#9CD9FF>" + prompt + "</color>\nPress 1, 2 or 3 on the phone.\n";
+        for (int digit = 1; digit <= 3; digit++)
+        {
+            string report = digit == correctKey ? "Fire at " + buildingAddress :
+                digit == wrongAddressKey ? "Fire at " + otherAddress : "Power outage at " + buildingAddress;
+            message += "\n<b>" + digit + "</b>   " + report;
+        }
+        display.text = message;
+    }
+
+    void Report(char digit)
+    {
+        int choice = digit - '0';
+        if (choice != correctKey)
+        {
+            if (choice < 1 || choice > 3) ShowChoices("Choose one of the three reports.");
+            else if (choice == wrongAddressKey) ShowChoices("Check the address: " + buildingAddress);
+            else ShowChoices("Report what happened in the building.");
+            return;
+        }
+        if (game && !game.CompleteFireReport()) return;
+        stage = Stage.Complete;
+        display.text = "<color=#99F0B7><b>YOU WIN!</b></color>\n\nFire reported at " + buildingAddress +
+            ".\nYou escaped and completed the call.";
     }
 
     static AudioSource MakeAudio(Transform parent)
@@ -152,31 +223,61 @@ public sealed class EmergencyTelephone : MonoBehaviour
             lastKeys[i] = key;
         }
 
-        if (!dialed || !grab.isSelected || !Camera.main) return;
+        if ((stage != Stage.WaitingForEar && stage != Stage.Listening) || !grab.isSelected || !Camera.main) return;
         Transform head = Camera.main.transform;
         Vector3 offset = head.right * .09f;
         Vector3 middle = head.position - head.forward * .055f;
         float distance = Mathf.Min(Vector3.Distance(speaker.position, middle - offset),
                                    Vector3.Distance(speaker.position, middle + offset));
         voice.volume = 1 - Mathf.InverseLerp(.15f, .32f, distance);
-        if (!answered && distance <= .20f)
+        if (stage == Stage.WaitingForEar)
         {
-            answered = true;
+            if (distance > .20f) return;
+            stage = Stage.Listening;
             voice.Play();
+            return;
         }
+        if (!paused && distance > .30f && voice.isPlaying)
+        {
+            voice.Pause();
+            paused = true;
+        }
+        if (paused && distance <= .20f)
+        {
+            voice.UnPause();
+            paused = false;
+        }
+        if (paused || voice.isPlaying) return;
+        stage = Stage.Reporting;
+        correctKey = Random.Range(1, 4);
+        wrongAddressKey = correctKey % 3 + 1;
+        ShowChoices("What do you tell the dispatcher?");
     }
 
     void Press(int key)
     {
-        if (dialed || (key == lastDigit && Time.unscaledTime - lastPress < .09f)) return;
+        if (stage != Stage.Dialing && stage != Stage.Reporting) return;
+        if (game && !game.CanReportFire) return;
+        if (key == lastDigit && Time.unscaledTime - lastPress < .09f) return;
+        // A distant XR ray must not let the player finish from inside the building.
+        if (!Camera.main || Vector3.Distance(Camera.main.transform.position, panel.position) > 1.35f) return;
         lastDigit = key;
         lastPress = Time.unscaledTime;
         tones.PlayOneShot(keyTones[key]);
         char digit = Keys[key];
+        if (stage == Stage.Reporting)
+        {
+            Report(digit);
+            return;
+        }
         if (digit == '9') matched = 1;
         else if (matched > 0 && digit == '1') matched++;
         else matched = 0;
-        dialed = matched == 3;
+        if (matched == 3)
+        {
+            stage = Stage.WaitingForEar;
+            display.text = "<b>911</b>\nHold the receiver to your ear.\n" + buildingAddress;
+        }
     }
 
     void LateUpdate()
@@ -190,8 +291,11 @@ public sealed class EmergencyTelephone : MonoBehaviour
 
     void EndCall()
     {
+        if (!voice || stage == Stage.Complete) return;
         voice.Stop();
-        dialed = answered = false;
+        paused = false;
+        stage = Stage.Dialing;
+        if (display) ShowAddress();
         matched = 0;
         lastDigit = -1;
     }

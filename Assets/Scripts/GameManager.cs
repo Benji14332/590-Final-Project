@@ -11,6 +11,18 @@ public sealed class GameManager : MonoBehaviour
     private TeleportationProvider teleportationProvider;
     private int currentFloor = 5;
     private bool isStarted;
+    public bool HasWon { get; private set; }
+    public bool CanReportFire => isStarted && currentFloor == 1 && !HasWon;
+
+    public bool CompleteFireReport()
+    {
+        if (!CanReportFire)
+            return false;
+
+        HasWon = true;
+        Debug.Log("Game complete: fire and building address reported.");
+        return true;
+    }
 
     private void Awake()
     {
@@ -43,7 +55,7 @@ public sealed class GameManager : MonoBehaviour
 
     public void TryAdvance(int floor, Transform nextStartingPoint)
     {
-        if (!isStarted || currentFloor != floor || teleportationProvider == null)
+        if (HasWon || !isStarted || currentFloor != floor || floor <= 1 || teleportationProvider == null)
             return;
 
         var request = new TeleportRequest
