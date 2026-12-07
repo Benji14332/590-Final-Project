@@ -8,10 +8,17 @@ public sealed class HingedDoor : MonoBehaviour
     [SerializeField] private float openAngle = 90f;
     [SerializeField, Min(0.01f)] private float duration = 0.6f;
 
+    [SerializeField] private bool startsLocked;
+    [SerializeField] private GameManager scoreManager;
+    [SerializeField] private int firstOpenScore;
+
+    private bool isLocked;
+
     private XRSimpleInteractable interactable;
     private Quaternion closedRotation;
     private float progress;
     private bool isOpen;
+    private bool hasAppliedFirstOpenScore;
 
     public float OpenAngle
     {
@@ -21,6 +28,7 @@ public sealed class HingedDoor : MonoBehaviour
 
     private void Awake()
     {
+        isLocked = startsLocked;
         closedRotation = transform.localRotation;
         interactable = GetComponent<XRSimpleInteractable>();
     }
@@ -40,9 +48,27 @@ public sealed class HingedDoor : MonoBehaviour
 
     private void OnSelected(SelectEnterEventArgs args) => Toggle();
 
-    public void Toggle() => isOpen = !isOpen;
+    public void Toggle()
+    {
+        if (isOpen){
+            Close();
+        }
+        else{
+            Open();
+        }
+    }
 
-    public void Open() => isOpen = true;
+    public void Open()
+    {
+        if (isLocked || isOpen)
+            return;
+
+        isOpen = true;
+
+        if (!hasAppliedFirstOpenScore && scoreManager != null)
+            hasAppliedFirstOpenScore = scoreManager.TryAddScore(firstOpenScore);
+    }
+    public void Unlock() => isLocked = false;
 
     public void Close() => isOpen = false;
 
