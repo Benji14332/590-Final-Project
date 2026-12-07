@@ -53,6 +53,27 @@ public sealed class LeaderboardBoard : MonoBehaviour
         renderer.SetPropertyBlock(block);
     }
 
+    public void ShowFinalTips()
+    {
+        var image = Resources.Load<Texture2D>("Final Tips");
+        if (image == null)
+            return;
+
+        float posterWidth = height * image.width / image.height;
+        var poster = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        poster.name = "Final Tips";
+        Destroy(poster.GetComponent<Collider>());
+        poster.transform.SetParent(transform, false);
+        poster.transform.localPosition = Vector3.right * ((width + posterWidth) * 0.5f + 0.08f);
+        poster.transform.localScale = new Vector3(posterWidth, height, 1f);
+
+        var renderer = poster.GetComponent<Renderer>();
+        renderer.sharedMaterial = Resources.Load<Material>("LeaderboardPanel");
+        var block = new MaterialPropertyBlock();
+        block.SetTexture("_BaseMap", image);
+        renderer.SetPropertyBlock(block);
+    }
+
     // highlight can be a run outside the shown rows, it is then added under them with its real place
     public void Show(string title, string subtitle, List<Leaderboard.Run> ranked, int maxRows, Leaderboard.Run highlight, string footer)
     {
