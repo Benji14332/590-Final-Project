@@ -16,7 +16,10 @@ public sealed class EmergencyTelephone : MonoBehaviour
     AudioClip[] keyTones = new AudioClip[12];
     XRPokeInteractor[] hands;
     int[] lastKeys;
-    int matched, lastDigit = -1;
+    int lastDigit = -1;
+    string dialedNumber = "";
+    [SerializeField, Min(0)] int wrongNumberPenalty = 50;
+    [SerializeField, Min(0)] int wrongAddressPenalty = 50;
     float lastPress, refreshHands;
     [SerializeField] string buildingAddress = "125 Oak Street";
     [SerializeField] string otherAddress = "152 Oak Street";
@@ -127,7 +130,11 @@ public sealed class EmergencyTelephone : MonoBehaviour
         if (choice != correctKey)
         {
             if (choice < 1 || choice > 3) ShowChoices("Choose one of the three reports.");
-            else if (choice == wrongAddressKey) ShowChoices("Check the address: " + buildingAddress);
+            else if (choice == wrongAddressKey)
+            {
+                string deduction = ApplyPenalty(wrongAddressPenalty);
+                ShowChoices($"Check the address: {buildingAddress}{deduction}");
+            }
             else ShowChoices("Report what happened in the building.");
             return;
         }
@@ -270,14 +277,43 @@ public sealed class EmergencyTelephone : MonoBehaviour
             Report(digit);
             return;
         }
-        if (digit == '9') matched = 1;
-        else if (matched > 0 && digit == '1') matched++;
-        else matched = 0;
-        if (matched == 3)
+        Dial(digit);
+    }
+
+    string ApplyPenalty(int points)
+    {
+        if (points <= 0 || !game || !game.CanReportFire || !game.TryAddScore(-points))
+            return "";
+        return $" (-{points} points)";
+    }
+
+    void Dial(char digit)
+    {
+        if (digit == '*' || digit == '#')
         {
-            stage = Stage.WaitingForEar;
-            display.text = "<b>911</b>\nHold the receiver to your ear.\n" + buildingAddress;
+            dialedNumber = "";
+            ShowAddress();
+            return;
         }
+
+        dialedNumber += digit;
+        if (dialedNumber.Length < 3)
+        {
+            display.text = $"<b>{dialedNumber}</b>\n{buildingAddress}";
+            return;
+        }
+
+        string number = dialedNumber;
+        dialedNumber = "";
+        if (number != "911")
+        {
+            string deduction = ApplyPenalty(wrongNumberPenalty);
+            display.text = $"Wrong number: {number}{deduction}\nTry again.\n{buildingAddress}";
+            return;
+        }
+
+        stage = Stage.WaitingForEar;
+        display.text = "<b>911</b>\nHold the receiver to your ear.\n" + buildingAddress;
     }
 
     void LateUpdate()
@@ -296,7 +332,7 @@ public sealed class EmergencyTelephone : MonoBehaviour
         paused = false;
         stage = Stage.Dialing;
         if (display) ShowAddress();
-        matched = 0;
+        dialedNumber = "";
         lastDigit = -1;
     }
 
