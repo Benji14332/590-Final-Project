@@ -13,8 +13,8 @@ public sealed class SmokeFeedback : MonoBehaviour
     private ScreenOverlay overlay;
     private float nextCough;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var root = GameObject.Find("Floor 3 - Noah");
         if (root != null && root.GetComponent<SmokeFeedback>() == null)

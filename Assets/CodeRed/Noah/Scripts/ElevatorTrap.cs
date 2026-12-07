@@ -20,8 +20,8 @@ public sealed class ElevatorTrap : MonoBehaviour
     private float inside;
     private bool trapped;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var root = GameObject.Find("Floor 2 - Noah");
         if (root != null && root.GetComponent<ElevatorTrap>() == null)

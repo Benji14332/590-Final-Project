@@ -15,8 +15,8 @@ public sealed class SmokeBlindness : MonoBehaviour
     private ScreenOverlay overlay;
     private bool blind;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var root = GameObject.Find("Floor 3 - Noah");
         if (root != null && root.GetComponent<SmokeBlindness>() == null)

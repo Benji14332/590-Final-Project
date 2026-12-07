@@ -23,8 +23,8 @@ public sealed class FireHeat : MonoBehaviour
     private Camera head;
     private ScreenOverlay overlay;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var root = GameObject.Find("Floor 3 - Noah");
         if (root != null && root.GetComponent<FireHeat>() == null)
