@@ -1,34 +1,47 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 using TMPro;
 
 public sealed class GameManager : MonoBehaviour
 {
-    private const double StartMessageDuration = 2d;
+    private const double AnnouncementDuration = 2d;
 
     [SerializeField] private XRSimpleInteractable startButton;
     [SerializeField] private float startingPointHeight = 0.703f;
-    [SerializeField] private TMP_Text startMessage;
+    [FormerlySerializedAs("startMessage")]
+    [SerializeField] private TMP_Text announcementText;
     [SerializeField] private TMP_Text statsText;
     [SerializeField] private InputActionAsset xrInputActions;
 
     private TeleportationProvider teleportationProvider;
     private InputAction toggleStatsAction;
     private int currentFloor = 5;
+    private int? pendingFloor;
     private bool isStarted;
     private bool showStats;
     private int totalScore;
     private int displayedSeconds = -1;
     private double startTime;
-    private double hideStartMessageAt;
+    private double hideAnnouncementAt;
 
     private void Awake()
     {
         teleportationProvider = FindAnyObjectByType<TeleportationProvider>();
+        if (teleportationProvider != null)
+            teleportationProvider.locomotionEnded += OnTeleportationEnded;
+
         toggleStatsAction = xrInputActions != null ? xrInputActions.FindAction("XRI Left/Toggle Stats") : null;
+    }
+
+    private void OnDestroy()
+    {
+        if (teleportationProvider != null)
+            teleportationProvider.locomotionEnded -= OnTeleportationEnded;
     }
 
     private void OnEnable()
@@ -69,24 +82,29 @@ public sealed class GameManager : MonoBehaviour
         isStarted = true;
         totalScore = 0;
         startTime = Time.timeAsDouble;
-        hideStartMessageAt = Time.unscaledTimeAsDouble + StartMessageDuration;
-        UpdateHud();
+        ShowAnnouncement();
         Debug.Log("game started");
 
         if (toggleStatsAction != null)
             Debug.Log($"[HUD] Toggle Stats enabled={toggleStatsAction.enabled}, controls={toggleStatsAction.controls.Count}", this);
     }
 
+    private void ShowAnnouncement()
+    {
+        hideAnnouncementAt = Time.unscaledTimeAsDouble + AnnouncementDuration;
+        UpdateHud();
+    }
+
     private void UpdateHud()
     {
-        bool showStartMessage = isStarted && Time.unscaledTimeAsDouble < hideStartMessageAt;
-        if (startMessage != null && startMessage.gameObject.activeSelf != showStartMessage)
-            startMessage.gameObject.SetActive(showStartMessage);
+        bool showAnnouncement = isStarted && Time.unscaledTimeAsDouble < hideAnnouncementAt;
+        if (announcementText != null && announcementText.gameObject.activeSelf != showAnnouncement)
+            announcementText.gameObject.SetActive(showAnnouncement);
 
         if (statsText == null)
             return;
 
-        bool showStatsNow = showStats && !showStartMessage;
+        bool showStatsNow = showStats && !showAnnouncement;
         bool statsWereVisible = statsText.gameObject.activeSelf;
         if (showStatsNow)
         {
@@ -127,7 +145,8 @@ public sealed class GameManager : MonoBehaviour
 
     public void TryAdvance(int floor, Transform nextStartingPoint)
     {
-        if (!isStarted || currentFloor != floor || teleportationProvider == null)
+        if (!isStarted || currentFloor != floor || pendingFloor.HasValue ||
+            teleportationProvider == null || nextStartingPoint == null)
             return;
 
         var request = new TeleportRequest
@@ -139,7 +158,30 @@ public sealed class GameManager : MonoBehaviour
         };
 
         if (teleportationProvider.QueueTeleportRequest(request))
-            currentFloor = floor - 1;
+            pendingFloor = floor - 1;
+    }
+
+    private void OnTeleportationEnded(LocomotionProvider provider)
+    {
+        if (pendingFloor is not int arrivedFloor)
+            return;
+
+        pendingFloor = null;
+        currentFloor = arrivedFloor;
+
+        if (announcementText != null)
+        {
+            string floorName = arrivedFloor switch
+            {
+                1 => "ground floor",
+                2 => "2nd floor",
+                3 => "3rd floor",
+                _ => $"{arrivedFloor}th floor",
+            };
+            announcementText.text = $"<size=42>You are now at\nthe {floorName}</size>";
+        }
+
+        ShowAnnouncement();
     }
 
     private void Update()
