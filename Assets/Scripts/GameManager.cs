@@ -109,7 +109,7 @@ public sealed class GameManager : MonoBehaviour
         displayedSeconds = elapsedSeconds;
         int minutes = elapsedSeconds / 60;
         int seconds = elapsedSeconds % 60;
-        statsText.text = $"Time spent {minutes:00}:{seconds:00}\nScore {totalScore}";
+        statsText.text = $"Time spent: {minutes:00}:{seconds:00}\nScore: {totalScore}";
     }
 
     public bool TryAddScore(int points)
