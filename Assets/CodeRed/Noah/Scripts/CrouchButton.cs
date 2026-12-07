@@ -13,8 +13,8 @@ public sealed class CrouchButton : MonoBehaviour
     private float standingY;
     private float amount;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var origin = FindAnyObjectByType<XROrigin>();
         if (origin != null && origin.GetComponent<CrouchButton>() == null)

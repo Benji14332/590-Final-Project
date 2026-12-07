@@ -11,8 +11,8 @@ public sealed class EvacAnnouncement : MonoBehaviour
     private AudioSource source;
     private bool played;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         Add("Floor 3 - Noah", 3);
         Add("Floor 2 - Noah", 2);

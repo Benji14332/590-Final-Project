@@ -31,8 +31,8 @@ public sealed class ElevatorCall : MonoBehaviour
     // another script can keep the doors from closing on their own
     public bool HoldOpen { get; set; }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var root = GameObject.Find("Floor 2 - Noah");
         if (root != null && root.GetComponent<ElevatorCall>() == null)

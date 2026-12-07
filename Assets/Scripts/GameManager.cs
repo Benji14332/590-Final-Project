@@ -45,6 +45,11 @@ public sealed class GameManager : MonoBehaviour
     public bool IsStarted => isStarted;
     public bool IsFailing => isFailing;
 
+    // read by the leaderboard and the end board
+    public int Score => totalScore;
+    public double ElapsedSeconds => isStarted ? (completionTime ?? Time.timeAsDouble) - startTime : 0d;
+    public Transform StartButton => startButton != null ? startButton.transform : null;
+
     public bool HasWon { get; private set; }
     public bool CanReportFire => isStarted && currentFloor == 1 && !HasWon && !isFailing && !pendingFloor.HasValue;
 

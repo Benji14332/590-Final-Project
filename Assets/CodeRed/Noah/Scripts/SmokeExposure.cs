@@ -19,8 +19,8 @@ public sealed class SmokeExposure : MonoBehaviour
     public static float Level { get; private set; }
     public static bool HeadInSmoke { get; private set; }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         var root = GameObject.Find("Floor 3 - Noah");
         if (root != null && root.GetComponent<SmokeExposure>() == null)

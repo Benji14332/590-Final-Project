@@ -13,8 +13,8 @@ public sealed class FloorAlarm : MonoBehaviour
     private Renderer strobe;
     private MaterialPropertyBlock block;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Install()
+    // called by FloorFeatureInstaller after every scene load
+    internal static void Install()
     {
         Add("Floor 3 - Noah", 3);
         Add("Floor 2 - Noah", 2);
