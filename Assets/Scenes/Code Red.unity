@@ -237,8 +237,8 @@ Transform:
   m_GameObject: {fileID: 17353617}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.0000000032596286, w: 1}
-  m_LocalPosition: {x: 0.37098488, y: 0.11197722, z: 0.05581466}
-  m_LocalScale: {x: 1, y: 0.22499998, z: 0.3392188}
+  m_LocalPosition: {x: 0.37098488, y: 0.45, z: 0.05581466}
+  m_LocalScale: {x: 1, y: 0.9, z: 0.3392188}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1230307107}
@@ -10417,6 +10417,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 1
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &97422861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20557,6 +20559,8 @@ MonoBehaviour:
   openAngle: 90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &147986488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20796,6 +20800,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &202815762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21070,6 +21076,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &209453649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21430,6 +21438,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &245621778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21554,6 +21564,8 @@ MonoBehaviour:
   openAngle: 90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!1 &249356469
 GameObject:
   m_ObjectHideFlags: 0
@@ -21605,6 +21617,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &249356472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21753,6 +21767,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &254177987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22739,6 +22755,8 @@ MonoBehaviour:
   openAngle: 90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &301568680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23496,6 +23514,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &330962586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28686,6 +28706,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &372962697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29312,6 +29334,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &436926846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41556,6 +41580,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &770883368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60776,6 +60802,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1152553909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65852,6 +65880,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1172891453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68285,6 +68315,8 @@ MonoBehaviour:
   openAngle: 90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1431523343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68910,6 +68942,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1448242019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69149,6 +69183,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1472099000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69296,6 +69332,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1488437228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69535,6 +69573,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1507287917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69992,6 +70032,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1528126963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70245,6 +70287,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1552861229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77447,6 +77491,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1803041364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77715,6 +77761,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1826472098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78783,6 +78831,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &1958272031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79596,6 +79646,8 @@ MonoBehaviour:
   openAngle: -90
   duration: 0.6
   startsLocked: 0
+  scoreManager: {fileID: 0}
+  firstOpenScore: 0
 --- !u!114 &2065067571
 MonoBehaviour:
   m_ObjectHideFlags: 0
