@@ -19,7 +19,8 @@ public sealed class ElevatorCall : MonoBehaviour
     private Transform leftDoor, rightDoor;
     private Vector3 leftPos, rightPos, leftScale, rightScale;
     private Collider[] doorColliders;
-    private Collider shaft;
+    private Collider shaftCollider;
+    private Renderer shaftRenderer, gapLightRenderer;
     private AudioSource audioSource;
     private AudioClip ding, doorClip, click;
     private Coroutine routine;
@@ -54,7 +55,9 @@ public sealed class ElevatorCall : MonoBehaviour
         leftScale = leftDoor.localScale; rightScale = rightDoor.localScale;
         doorColliders = new[] { l.GetComponent<Collider>(), r.GetComponent<Collider>() };
         var core = GameObject.Find("W3DW_ElevatorShaft_Core");
-        shaft = core != null ? core.GetComponent<Collider>() : null;
+        shaftCollider = core != null ? core.GetComponent<Collider>() : null;
+        shaftRenderer = core != null ? core.GetComponent<Renderer>() : null;
+        gapLightRenderer = transform.Find("Elevator/Door Gap Light")?.GetComponent<Renderer>();
 
         ding = Resources.Load<AudioClip>("Audio/Elevator/ding");
         doorClip = Resources.Load<AudioClip>("Audio/Elevator/door");
@@ -78,16 +81,23 @@ public sealed class ElevatorCall : MonoBehaviour
     }
 
     private void OnEnable() => GameManager.FloorStarted += OnFloorStarted;
-    private void OnDisable() => GameManager.FloorStarted -= OnFloorStarted;
 
-    private void OnFloorStarted(int started)
+    private void OnDisable()
+    {
+        GameManager.FloorStarted -= OnFloorStarted;
+        ResetDoors();
+    }
+
+    private void OnFloorStarted(int started) => ResetDoors();
+
+    private void ResetDoors()
     {
         // every new try starts with the doors shut
         if (routine != null)
             StopCoroutine(routine);
         routine = null;
         HoldOpen = false;
-        if (leftDoor != null)
+        if (leftDoor != null && rightDoor != null)
             SetDoors(0f);
     }
 
@@ -166,9 +176,14 @@ public sealed class ElevatorCall : MonoBehaviour
         bool passable = open > 0.6f;
         foreach (var c in doorColliders)
             if (c != null) c.enabled = !passable;
-        // the shaft is one collider for the whole building and sits right behind the doors
-        if (shaft != null)
-            shaft.enabled = open < 0.01f;
+        // The shared shaft sits between these doors and the cab. Reveal the cab as the doors part.
+        bool closed = open < 0.01f;
+        if (shaftCollider != null)
+            shaftCollider.enabled = closed;
+        if (shaftRenderer != null)
+            shaftRenderer.forceRenderingOff = !closed;
+        if (gapLightRenderer != null)
+            gapLightRenderer.forceRenderingOff = !closed;
     }
 
     private static void Squash(Transform door, Vector3 pos, Vector3 scale, float keep, float side)
