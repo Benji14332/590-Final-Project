@@ -44291,7 +44291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 836229582}
   m_Layer: 0
-  m_Name: Alarm (1)
+  m_Name: Alarm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44312,7 +44312,7 @@ Transform:
   m_Children:
   - {fileID: 1551462213}
   - {fileID: 917222534}
-  m_Father: {fileID: 1045807368}
+  m_Father: {fileID: 1167006614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &865868894
 GameObject:
@@ -51888,7 +51888,7 @@ Transform:
   - {fileID: 325423571}
   - {fileID: 978480019}
   - {fileID: 1209565291}
-  - {fileID: 836229582}
+  - {fileID: 1167006614}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1056433809
@@ -68213,6 +68213,69 @@ Transform:
   - {fileID: 989952026}
   m_Father: {fileID: 483055903}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1167006613
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1167006614}
+  - component: {fileID: 1167006616}
+  - component: {fileID: 1167006615}
+  m_Layer: 0
+  m_Name: floor5 Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1167006614
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167006613}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 836229582}
+  m_Father: {fileID: 1045807368}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1167006615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167006613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75a02ce4d014d46b06d87991aa96ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvacAnnouncement
+  floor: 5
+  delay: 2
+  volume: 0.9
+--- !u!114 &1167006616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167006613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c0e85dd265d94e3ba07df6234a759ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorAlarm
+  floor: 5
+  volume: 0.35
 --- !u!1 &1172891450
 GameObject:
   m_ObjectHideFlags: 0
@@ -70181,6 +70244,69 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1360809452}
   m_Mesh: {fileID: 9103679612545055535, guid: b8c6f2552c2b50d49bc401e0a560b5c5, type: 3}
+--- !u!1 &1379815993
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1379815994}
+  - component: {fileID: 1379815996}
+  - component: {fileID: 1379815995}
+  m_Layer: 0
+  m_Name: Floor1 Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1379815994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379815993}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.04, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2025200922}
+  m_Father: {fileID: 1906491200}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1379815995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379815993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c0e85dd265d94e3ba07df6234a759ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorAlarm
+  floor: 1
+  volume: 0.35
+--- !u!114 &1379815996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379815993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75a02ce4d014d46b06d87991aa96ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvacAnnouncement
+  floor: 1
+  delay: 2
+  volume: 0.9
 --- !u!1 &1390441762
 GameObject:
   m_ObjectHideFlags: 0
@@ -79419,6 +79545,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1651990382}
+  - component: {fileID: 1651990384}
+  - component: {fileID: 1651990383}
   m_Layer: 0
   m_Name: Floor 4 Audio
   m_TagString: Untagged
@@ -79440,9 +79568,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4771809506491685816}
-  - {fileID: 2025200922}
   m_Father: {fileID: 1906491200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1651990383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651990381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c0e85dd265d94e3ba07df6234a759ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorAlarm
+  floor: 4
+  volume: 0.35
+--- !u!114 &1651990384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651990381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75a02ce4d014d46b06d87991aa96ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvacAnnouncement
+  floor: 4
+  delay: 2
+  volume: 0.9
 --- !u!1 &1666439533
 GameObject:
   m_ObjectHideFlags: 0
@@ -81148,6 +81304,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1379815994}
   - {fileID: 678176808}
   - {fileID: 789174298}
   - {fileID: 1104729929}
@@ -82119,6 +82276,8 @@ GameObject:
   - component: {fileID: 2010232426}
   - component: {fileID: 2010232428}
   - component: {fileID: 2010232427}
+  - component: {fileID: 2010232430}
+  - component: {fileID: 2010232429}
   m_Layer: 0
   m_Name: fire_alarm
   m_TagString: Untagged
@@ -82198,6 +82357,35 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2010232425}
   m_Mesh: {fileID: -4486671365121174254, guid: b9f0ee134848a43b4bab13cc7f5f6ed2, type: 3}
+--- !u!114 &2010232429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010232425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c0e85dd265d94e3ba07df6234a759ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorAlarm
+  floor: 5
+  volume: 0.35
+--- !u!114 &2010232430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010232425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75a02ce4d014d46b06d87991aa96ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvacAnnouncement
+  floor: 5
+  delay: 2
+  volume: 0.9
 --- !u!1 &2015858358
 GameObject:
   m_ObjectHideFlags: 0
@@ -82389,7 +82577,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2025200922}
   m_Layer: 0
-  m_Name: Alarm (1)
+  m_Name: Alarm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -82404,13 +82592,13 @@ Transform:
   m_GameObject: {fileID: 2025200921}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.2092, y: -10.41, z: -0.37}
+  m_LocalPosition: {x: -0.2092, y: -10.41, z: -0.3699999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 960291150}
   - {fileID: 1666439534}
-  m_Father: {fileID: 1651990382}
+  m_Father: {fileID: 1379815994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2042992479
 GameObject:
@@ -83847,6 +84035,8 @@ GameObject:
   - component: {fileID: 169119368619520595}
   - component: {fileID: 8279395664032231441}
   - component: {fileID: 4181165190788902083}
+  - component: {fileID: 8279395664032231443}
+  - component: {fileID: 8279395664032231442}
   m_Layer: 0
   m_Name: fire_alarm
   m_TagString: Untagged
@@ -84082,6 +84272,35 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3619799658382762151}
   m_Mesh: {fileID: -4486671365121174254, guid: b9f0ee134848a43b4bab13cc7f5f6ed2, type: 3}
+--- !u!114 &8279395664032231442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3619799658382762151}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c0e85dd265d94e3ba07df6234a759ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorAlarm
+  floor: 4
+  volume: 0.35
+--- !u!114 &8279395664032231443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3619799658382762151}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75a02ce4d014d46b06d87991aa96ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvacAnnouncement
+  floor: 4
+  delay: 2
+  volume: 0.9
 --- !u!1 &8347246408001555464
 GameObject:
   m_ObjectHideFlags: 0
