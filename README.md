@@ -1,4 +1,4 @@
-# Code Red
+# Comp 590 Final Project - Code Red
 
 Code Red is a fire evacuation game for Meta Quest that we made for COMP 590. You play alone. You start in an office on the 5th floor of a burning building, and you have to get down to the street and call 911. Every floor teaches one fire safety rule. Mistakes cost points. Breathe in smoke, stand too close to a fire or get in the elevator and you're back at the start of that floor. There's no time limit, but a stopwatch runs from the start button to the 911 call, and your finished run goes on a local leaderboard (score first, then time).
 
