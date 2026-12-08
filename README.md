@@ -10,3 +10,6 @@
 
 **How to play it:** 
 - Clone the repo (or run `git pull` if you already have it), open the project in Unity 6000.5.9f1, then go to File → Build Profiles, select Android, and click Build to generate the Quest APK. We hope you enjoy the game!
+
+**Note on starting**
+- If your starting position seems off, please stand up and use the Meta button to recenter your view, then hold the Menu button on the left controller for 3 seconds to restart the game.
