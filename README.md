@@ -47,7 +47,7 @@ Floors are connected by a glowing pad in each stairwell. Step on it and you land
 | 2F | Noah | Never use the elevator | The elevator dings and opens. Stepping inside fails the floor. Take the stairs |
 | 1F | Kenneth | Call 911 from outside | Dial 911 at the phone booth, hold the receiver to your ear, pick the right address. Wrong number or wrong address is -50 each |
 
-Pick the right address on the phone and the run is over, and you get the end leaderboard plus a restart button.
+Pick the right address on the phone and the run is over. You get the end leaderboard and a restart button.
 
 ## Where the code lives
 
