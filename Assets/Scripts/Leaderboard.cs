@@ -13,6 +13,7 @@ public static class Leaderboard
         public int ms;
         public int score;
         public string utc;
+        public string initials;
     }
 
     [Serializable]
@@ -94,6 +95,21 @@ public static class Leaderboard
             if (other != run && Compare(other, run) < 0)
                 rank++;
         return rank;
+    }
+
+    // Attach a name to the already saved run without adding a second score.
+    public static void SetInitials(Run run, string initials)
+    {
+        if (run == null || initials == null || initials.Length != 3)
+            throw new ArgumentException("Enter exactly three letters.", nameof(initials));
+        initials = initials.ToUpperInvariant();
+        foreach (char letter in initials)
+            if (letter < 'A' || letter > 'Z')
+                throw new ArgumentException("Initials must contain only A-Z.", nameof(initials));
+
+        Load();
+        run.initials = initials;
+        Save();
     }
 
     public static string FormatTime(int ms)
