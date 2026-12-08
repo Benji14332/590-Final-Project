@@ -54,6 +54,10 @@ public sealed class RunResults : MonoBehaviour
         saved = true;
         try
         {
+            var finishing = Resources.Load<AudioClip>("finishing");
+            if (finishing != null)
+                gameObject.AddComponent<AudioSource>().PlayOneShot(finishing);
+
             ShowResults();
         }
         catch (System.Exception e)
@@ -131,19 +135,10 @@ public sealed class RunResults : MonoBehaviour
         var board = LeaderboardBoard.Create("Leaderboard - End", ground + Vector3.up * (0.95f + height * 0.5f), rotation, width, height);
         string result = $"Score {Leaderboard.FormatScore(run.score)}   Time {Leaderboard.FormatTime(run.ms)}   Place {Leaderboard.RankOf(run)} of {Leaderboard.Count}";
         board.Show("LEADERBOARD", result, Leaderboard.Ranked(), 10, run, Rule);
+        board.ShowFinalTips();
 
         // the button stands a little in front of the board, and wakes up two seconds later
         RestartButton.Create(ground - away * 0.35f, rotation, 2f);
-
-        // a ding from the board so the player knows where to look
-        var ding = board.gameObject.AddComponent<AudioSource>();
-        ding.playOnAwake = false;
-        ding.spatialBlend = 1f;
-        ding.minDistance = 1.5f;
-        ding.maxDistance = 15f;
-        ding.clip = Resources.Load<AudioClip>("Audio/Elevator/ding");
-        if (ding.clip != null)
-            ding.Play();
 
         Vector3 toBoard = Flat(board.transform.position - head.transform.position);
         if (Vector3.Angle(Flat(head.transform.forward), toBoard) > 50f)

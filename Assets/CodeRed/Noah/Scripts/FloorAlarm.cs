@@ -58,7 +58,7 @@ public sealed class FloorAlarm : MonoBehaviour
         if (gameManager == null)
             return;
 
-        bool on = gameManager.IsStarted && gameManager.CurrentFloor == floor;
+        bool on = gameManager.IsStarted && !gameManager.HasWon && gameManager.CurrentFloor == floor;
         if (source.clip != null && on != source.isPlaying)
         {
             if (on) source.Play();
