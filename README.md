@@ -64,7 +64,7 @@ Pick the right address on the phone and the run is over. You get the end leaderb
 - `Assets/CodeRed/Models/`, `Assets/CodeRed/Shaders/`: the building mesh, the pickup meshes, the pickup glow shader graph and the screen overlay shader.
 - `Assets/Pictures/`: tip cards, signs and pickup textures.
 
-Only the smoke, elevator and announcement scripts listen for `FloorStarted` and reset. Everything else stays how you left it on a retry. Failing goes through `GameManager.FailFloor`: screen goes dark, you get a hint, you're back at the floor start, and `FloorStarted` fires again.
+The smoke, elevator and announcement scripts are the only ones that listen for `FloorStarted` and reset. The rest of the floor doesn't, so it's how you left it when you retry. Failing goes through `GameManager.FailFloor`: screen goes dark, you get a hint, you're back at the floor start, and `FloorStarted` fires again.
 
 ## Outside assets
 
