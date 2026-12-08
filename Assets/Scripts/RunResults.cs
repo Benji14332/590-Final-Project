@@ -134,11 +134,17 @@ public sealed class RunResults : MonoBehaviour
         var rotation = Quaternion.LookRotation(away);
         var board = LeaderboardBoard.Create("Leaderboard - End", ground + Vector3.up * (0.95f + height * 0.5f), rotation, width, height);
         string result = $"Score {Leaderboard.FormatScore(run.score)}   Time {Leaderboard.FormatTime(run.ms)}   Place {Leaderboard.RankOf(run)} of {Leaderboard.Count}";
-        board.Show("LEADERBOARD", result, Leaderboard.Ranked(), 10, run, Rule);
+        board.Show("ENTER YOUR INITIALS", result, null, 0, null, "Select + / - to change each letter, then SUBMIT.");
         board.ShowFinalTips();
-
-        // the button stands a little in front of the board, and wakes up two seconds later
-        RestartButton.Create(ground - away * 0.35f, rotation, 2f);
+        // Replace the empty-ranking message with the three-letter selector.
+        var empty = board.transform.Find("Empty");
+        if (empty != null)
+            empty.gameObject.SetActive(false);
+        InitialsEntry.Create(board.transform, run, () =>
+        {
+            board.Show("LEADERBOARD", result, Leaderboard.Ranked(), 10, run, Rule);
+            RestartButton.Create(ground - away * 0.35f, rotation, 2f);
+        });
 
         Vector3 toBoard = Flat(board.transform.position - head.transform.position);
         if (Vector3.Angle(Flat(head.transform.forward), toBoard) > 50f)

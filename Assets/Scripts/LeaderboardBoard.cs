@@ -105,7 +105,7 @@ public sealed class LeaderboardBoard : MonoBehaviour
 
         // four columns, one text each so the numbers line up
         var place = new StringBuilder($"<color={Blue}>#</color>");
-        var run = new StringBuilder($"<color={Blue}>RUN</color>");
+        var run = new StringBuilder($"<color={Blue}>PLAYER</color>");
         var score = new StringBuilder($"<color={Blue}>SCORE</color>");
         var time = new StringBuilder($"<color={Blue}>TIME</color>");
 
@@ -137,7 +137,8 @@ public sealed class LeaderboardBoard : MonoBehaviour
         string open = mine ? $"<color={Yellow}>" : "";
         string close = mine ? "</color>" : "";
         place.Append('\n').Append(open).Append(rank).Append(close);
-        run.Append('\n').Append(open).Append("Run ").Append(entry.run).Append(mine ? "  (you)" : "").Append(close);
+        string name = string.IsNullOrEmpty(entry.initials) ? "Run " + entry.run : entry.initials;
+        run.Append('\n').Append(open).Append(name).Append(mine ? "  (you)" : "").Append(close);
         score.Append('\n').Append(open).Append(Leaderboard.FormatScore(entry.score)).Append(close);
         time.Append('\n').Append(open).Append(Leaderboard.FormatTime(entry.ms)).Append(close);
     }
