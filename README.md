@@ -1,6 +1,4 @@
 # Comp 590 Final Project - Code Red
-**Team Member:**
-Ayush Kamath, Yuntian Bi, Kenneth Lee, Noah Dericioglu
 
 **Overview:**
 - Follow the safety tip and evacuates the building!
