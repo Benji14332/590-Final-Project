@@ -1,6 +1,6 @@
 # Code Red
 
-Code Red is a single player fire evacuation game for Meta Quest, made for COMP 590. You start in an office on the 5th floor of a burning building and have to get down to the street and report the fire. Each floor teaches one fire safety rule. Mistakes cost points, and breathing smoke, getting too close to a fire or taking the elevator fails the floor and sends you back to its start. There is no time limit. A stopwatch runs from the start button to the 911 call, and finished runs are ranked on a local leaderboard by score, then by time.
+Code Red is a fire evacuation game for Meta Quest that we made for COMP 590. You play alone. You start in an office on the 5th floor of a burning building, and you have to get down to the street and call 911. Every floor teaches one fire safety rule. Mistakes cost points. Breathe in smoke, stand too close to a fire or get in the elevator and you're back at the start of that floor. There's no time limit, but a stopwatch runs from the start button to the 911 call, and your finished run goes on a local leaderboard (score first, then time).
 
 Team: Ayush Kamath, Yuntian (Ben) Bi, Kenneth Lee, Noah Dericioglu.
 
@@ -20,8 +20,6 @@ Team: Ayush Kamath, Yuntian (Ben) Bi, Kenneth Lee, Noah Dericioglu.
 4. Connect the Quest and use Build And Run.
 5. In the game, grab the Start button in the 5th floor start room. That starts the stopwatch and the fire alarm.
 
-Finished runs are saved to `leaderboard.json` in the app's persistent data folder on the headset.
-
 ## Controls (Meta Quest Touch)
 
 | Input | Action |
@@ -35,38 +33,38 @@ Finished runs are saved to `leaderboard.json` in the app's persistent data folde
 | Left Y | Show or hide the time and score HUD |
 | Left Menu (hold 3 s) | Restart the run from anywhere |
 
-In the editor, C also crouches and holding Backspace restarts.
+In the editor you can also press C to crouch, or hold Backspace to restart.
 
-Moving between floors works through a glowing teleport pad in each stairwell. It takes you to the next floor's start room.
+Floors are connected by a glowing pad in each stairwell. Step on it and you land in the next floor's start room.
 
 ## Floors
 
 | Floor | Built by | Rule | What happens |
 | --- | --- | --- | --- |
 | 5F | Ben | Leave your belongings | Glowing valuables (game, GPU, shoebox) cost 50 points each if you take them |
-| 4F | Ayush | Check doors, only fight small fires | Use the thermometer on doors (hot door -50). Put out a fire with the extinguisher to unlock room B. A fake "Reward" is a -150 trap, the bonus is +100. Getting too close to a fire fails the floor |
+| 4F | Ayush | Check doors, only fight small fires | Use the thermometer on doors (hot door -50). Put out a fire with the extinguisher to unlock the exit door. A fake "Reward" is a -150 trap, the bonus is +100. Getting too close to a fire fails the floor |
 | 3F | Noah | Stay low under smoke | Head above the smoke line (1.3 m) for 2 s, or standing too close to the fire, fails the floor |
 | 2F | Noah | Never use the elevator | The elevator dings and opens. Stepping inside fails the floor. Take the stairs |
 | 1F | Kenneth | Call 911 from outside | Dial 911 at the phone booth, hold the receiver to your ear, pick the right address. Wrong number or wrong address is -50 each |
 
-The run ends when you report the right address. Then the end leaderboard and a restart button show up.
+Pick the right address on the phone and the run is over, and you get the end leaderboard plus a restart button.
 
 ## Where the code lives
 
 - `Assets/Scripts/`: shared systems.
   - `GameManager.cs`: run state (floor, score, stopwatch, win). It raises the `FloorStarted` and `FloorFailed` events.
   - `GameRestart.cs`, `RestartButton.cs`: restart by reloading the scene.
-  - `Leaderboard.cs`, `RunResults.cs`, `LeaderboardBoard.cs`: saved runs and the start and end boards.
+  - `Leaderboard.cs`, `RunResults.cs`, `LeaderboardBoard.cs`: saved runs (`leaderboard.json` on the headset) and the start and end boards.
   - `ScreenOverlay.cs`: fades and on-screen messages.
   - `FloorTeleportTrigger.cs`: stair teleport pads.
   - Also doors, pickups, and the 4F thermometer and extinguisher scripts.
-- `Assets/CodeRed/Noah/`: floors 3 and 2 (prefabs, scripts, audio, textures). `FloorFeatureInstaller.cs` adds the floor scripts at runtime and adds them again after a restart. `SOURCES.md` files list the audio sources.
+- `Assets/CodeRed/Noah/`: floors 3 and 2 (prefabs, scripts, audio, textures). `FloorFeatureInstaller.cs` adds the floor scripts at runtime and adds them again after a restart. `SOURCES.md` files list the outside models, textures and audio.
 - `Assets/CodeRed/Telephone/`: the 1F phone booth and `EmergencyTelephone.cs` (dialing, receiver, address choice).
 - `Assets/CodeRed/ayush/`: 4F materials.
 - `Assets/CodeRed/Models/`, `Assets/CodeRed/Shaders/`: the building mesh, the pickup meshes, the pickup glow shader graph and the screen overlay shader.
-- `Assets/Pictures/`: safety tip cards for each floor.
+- `Assets/Pictures/`: tip cards, signs and pickup textures.
 
-Every floor listens to `FloorStarted` and resets itself. When you fail, `GameManager.FailFloor` fades to black, shows a hint, moves you back to that floor's start point and raises `FloorStarted` again.
+Only the 3F and 2F scripts listen for `FloorStarted` and reset, so on a retry the other floors are how you left them. Failing goes through `GameManager.FailFloor`: screen goes dark, you get a hint, you're back at the floor start, and `FloorStarted` fires again.
 
 ## Outside assets
 
