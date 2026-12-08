@@ -8,6 +8,7 @@ public sealed class ScreenOverlay : MonoBehaviour
 {
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly Dictionary<string, ScreenOverlay> overlays = new Dictionary<string, ScreenOverlay>();
+    private static AudioSource blackoutAudio;
 
     private Material material;
     private Color current = Color.clear;
@@ -63,8 +64,36 @@ public sealed class ScreenOverlay : MonoBehaviour
 
     public void FadeTo(Color color, float seconds)
     {
+        bool startsBlackout = color == Color.black && target != Color.black;
         target = color;
         speed = seconds <= 0f ? float.MaxValue : 1f / seconds;
+
+        if (startsBlackout)
+            PlayBlackoutSound();
+    }
+
+    private static void PlayBlackoutSound()
+    {
+        var game = FindAnyObjectByType<GameManager>();
+        if (game == null || !game.IsStarted || game.HasWon)
+            return;
+
+        if (blackoutAudio == null)
+        {
+            var clip = Resources.Load<AudioClip>("PUBG Death Sound");
+            if (clip == null)
+                return;
+
+            // Keep the sound playing through the restart's audio fade and scene reload.
+            var sound = new GameObject("Blackout Sound");
+            DontDestroyOnLoad(sound);
+            blackoutAudio = sound.AddComponent<AudioSource>();
+            blackoutAudio.ignoreListenerVolume = true;
+            blackoutAudio.clip = clip;
+        }
+
+        blackoutAudio.volume = AudioListener.volume;
+        blackoutAudio.Play();
     }
 
     // white text in front of the overlay, pass null to hide it
